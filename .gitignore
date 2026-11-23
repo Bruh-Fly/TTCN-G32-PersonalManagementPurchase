@@ -50,4 +50,4 @@ android/key.properties
 *.keystore
 
 AGENTS.md
-agent/*.md
+agents/*.md
