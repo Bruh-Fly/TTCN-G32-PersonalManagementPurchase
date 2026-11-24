@@ -24,8 +24,9 @@ class BudgetService {
 
   static const String monthlyKey = '__monthly__';
 
-  // Khóa danh mục của một giao dịch (ưu tiên title cho tương thích dữ liệu cũ).
-  static String categoryOf(Expense e) => e.title;
+  // Khóa danh mục của một giao dịch (ưu tiên category, fallback sang title cho dữ liệu cũ).
+  static String categoryOf(Expense e) =>
+      e.category.isNotEmpty ? e.category : e.title;
 
   static bool _inMonth(Expense e, int month, int year) =>
       TransactionSummaryService.isInMonth(e, month, year);
@@ -90,7 +91,9 @@ class BudgetService {
   static Budget? monthlyBudget(Iterable<Budget> all, int month, int year) =>
       findBudget(all, monthlyKey, month, year);
 
-  // Ngân sách hàng tháng: hạn mức tổng so với TỔNG chi của tháng
+  /// Ngân sách hàng tháng dùng chung cho cả Báo cáo và Quản lý ngân sách:
+  /// ưu tiên hạn mức tổng (`__monthly__`) nếu người dùng đã đặt;
+  /// nếu chưa đặt hạn mức tổng nhưng có ngân sách theo danh mục, tự cộng tổng các ngân sách danh mục của tháng đó.
   static BudgetSummary summarizeMonthly(
     Iterable<Budget> budgets,
     Iterable<Expense> expenses,
@@ -98,10 +101,20 @@ class BudgetService {
     int year,
   ) {
     final b = monthlyBudget(budgets, month, year);
-    return BudgetSummary(
-      b?.amountLimit ?? 0,
-      totalExpense(expenses, month, year),
-    );
+    var effectiveLimit = b != null && b.amountLimit > 0 ? b.amountLimit : 0.0;
+    if (effectiveLimit <= 0) {
+      final primary = CurrencyService.primaryCurrency;
+      for (final cat in categoryBudgets(budgets, month, year)) {
+        if (cat.amountLimit > 0) {
+          effectiveLimit = CurrencyService.add(
+            effectiveLimit,
+            cat.amountLimit,
+            primary,
+          );
+        }
+      }
+    }
+    return BudgetSummary(effectiveLimit, totalExpense(expenses, month, year));
   }
 
   // Ngân sách của một danh mục
