@@ -10,6 +10,7 @@ import 'package:money_checker/models/expense.dart';
 import 'package:money_checker/screens/main_shell.dart';
 import 'package:money_checker/services/category_service.dart';
 import 'package:money_checker/services/hive_service.dart';
+import 'package:money_checker/widgets/common/center_fab_nav_bar.dart';
 
 void main() {
   late Directory tempDirectory;
@@ -49,18 +50,18 @@ void main() {
       await tester.pump();
 
       // 1. Trạng thái ban đầu trống ở tab Trang chủ (index 0)
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(CenterFabNavBar), findsOneWidget);
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<CenterFabNavBar>(find.byType(CenterFabNavBar)).selectedIndex,
         0,
       );
       expect(find.text('Chưa có chi tiêu nào trong tháng này'), findsOneWidget);
 
-      // 2. THÊM giao dịch 50.000 ₫ qua FAB -> AddExpenseScreen mở ngoài MainShell (không có NavigationBar)
+      // 2. THÊM giao dịch 50.000 ₫ qua nút + ở giữa -> AddExpenseScreen mở ngoài MainShell (không có thanh điều hướng)
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(CenterFabNavBar), findsNothing);
 
       final firstCategoryName = CategoryService.ofType(false).first.name;
       await tester.tap(find.text(firstCategoryName));
@@ -85,21 +86,21 @@ void main() {
       await tester.tap(find.text('Báo cáo'));
       await tester.pump();
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<CenterFabNavBar>(find.byType(CenterFabNavBar)).selectedIndex,
         2,
       );
       await tester.tap(find.text('Tôi'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<CenterFabNavBar>(find.byType(CenterFabNavBar)).selectedIndex,
         3,
       );
-      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.byType(FloatingActionButton), findsOneWidget);
       await tester.tap(find.text('Trang chủ'));
       await tester.pump();
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<CenterFabNavBar>(find.byType(CenterFabNavBar)).selectedIndex,
         0,
       );
       expect(find.text('-50.000 ₫'), findsWidgets);
