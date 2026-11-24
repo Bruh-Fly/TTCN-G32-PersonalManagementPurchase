@@ -24,13 +24,13 @@ class AboutPrivacyScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      CircleAvatar(
-                        radius: 26,
-                        backgroundColor: scheme.primaryContainer,
-                        child: Icon(
-                          Icons.account_balance_wallet_outlined,
-                          size: 28,
-                          color: scheme.onPrimaryContainer,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.asset(
+                          'assets/icon/app_icon.png',
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.cover,
                         ),
                       ),
                       const SizedBox(width: 14),
