@@ -1,10 +1,8 @@
-import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../screens/add_expense_screen.dart';
+import '../../app_routes.dart';
 import '../../theme/app_colors.dart';
-import '../../utils/motion_utils.dart';
 
 class CenterFabNavItem {
   final IconData icon;
@@ -196,8 +194,6 @@ class _CenterAddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final colors = context.appColors;
 
     return Semantics(
@@ -211,33 +207,23 @@ class _CenterAddButton extends StatelessWidget {
             shape: BoxShape.circle,
             color: colors.brandYellow.withValues(alpha: 0.28),
           ),
-          child: OpenContainer<void>(
-            transitionType: ContainerTransitionType.fadeThrough,
-            transitionDuration: MotionUtils.of(context, MotionUtils.emphasis),
-            closedElevation: 4,
-            openElevation: 0,
-            closedShape: const CircleBorder(),
-            closedColor: colors.brandYellow,
-            openColor: scheme.surface,
-            closedBuilder: (ctx, openContainer) => SizedBox(
-              width: CenterFabNavBar.fabSize,
-              height: CenterFabNavBar.fabSize,
-              child: FloatingActionButton(
-                heroTag: 'main_center_add_fab',
-                elevation: 0,
-                highlightElevation: 0,
-                shape: const CircleBorder(),
-                backgroundColor: colors.brandYellow,
-                foregroundColor: colors.onBrandYellow,
-                tooltip: tooltip,
-                onPressed: () {
-                  HapticFeedback.lightImpact();
-                  openContainer();
-                },
-                child: const Icon(Icons.add),
-              ),
+          child: SizedBox(
+            width: CenterFabNavBar.fabSize,
+            height: CenterFabNavBar.fabSize,
+            child: FloatingActionButton(
+              heroTag: 'main_center_add_fab',
+              elevation: 4,
+              highlightElevation: 6,
+              shape: const CircleBorder(),
+              backgroundColor: colors.brandYellow,
+              foregroundColor: colors.onBrandYellow,
+              tooltip: tooltip,
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                Navigator.pushNamed(context, AppRoutes.addExpense);
+              },
+              child: const Icon(Icons.add),
             ),
-            openBuilder: (ctx, _) => const AddExpenseScreen(),
           ),
         ),
       ),
