@@ -57,8 +57,8 @@
 ## Cài đặt
 
 ```bash
-git clone https://github.com/Bruh-Fly/SoThuChi.git
-cd SoThuChi
+git clone https://github.com/Bruh-Fly/TTCN-G32-PersonalManagementPurchase
+cd TTCN-G32-PersonalManagementPurchase
 flutter pub get
 flutter gen-l10n
 ```
@@ -94,13 +94,6 @@ Build bản cài đặt Android để kiểm thử:
 
 ```bash
 flutter build apk --debug
-```
-
-Build bản phát hành Android (Google Play / APK tách ABI):
-
-```bash
-flutter build appbundle --release
-flutter build apk --release --split-per-abi
 ```
 
 ## Chạy test và phân tích mã nguồn
