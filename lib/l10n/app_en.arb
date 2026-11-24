@@ -28,5 +28,12 @@
   "languageEnglish": "English",
   "themeSystem": "System default",
   "themeLight": "Light",
-  "themeDark": "Dark"
+  "themeDark": "Dark",
+  "settingsDisplay": "Display",
+  "settingsTextSize": "Text size",
+  "settingsIconSize": "Icon size",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "sizeExtraLarge": "Extra large"
 }

@@ -271,6 +271,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tối'**
   String get themeDark;
+
+  /// No description provided for @settingsDisplay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiển thị'**
+  String get settingsDisplay;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ'**
+  String get settingsTextSize;
+
+  /// No description provided for @settingsIconSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ icon'**
+  String get settingsIconSize;
+
+  /// No description provided for @sizeSmall.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhỏ'**
+  String get sizeSmall;
+
+  /// No description provided for @sizeMedium.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vừa'**
+  String get sizeMedium;
+
+  /// No description provided for @sizeLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớn'**
+  String get sizeLarge;
+
+  /// No description provided for @sizeExtraLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất lớn'**
+  String get sizeExtraLarge;
 }
 
 class _AppLocalizationsDelegate

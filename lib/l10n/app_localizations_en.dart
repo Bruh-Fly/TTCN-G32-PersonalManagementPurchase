@@ -94,4 +94,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get settingsDisplay => 'Display';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get settingsIconSize => 'Icon size';
+
+  @override
+  String get sizeSmall => 'Small';
+
+  @override
+  String get sizeMedium => 'Medium';
+
+  @override
+  String get sizeLarge => 'Large';
+
+  @override
+  String get sizeExtraLarge => 'Extra large';
 }

@@ -10,7 +10,7 @@ class AppTheme {
 
   static const String? fontFamily = null;
 
-  static ThemeData light() {
+  static ThemeData light({double iconSize = 24.0}) {
     const appColors = AppColors.light;
     const scheme = ColorScheme.light(
       primary: Color(0xFFFFD740),
@@ -37,10 +37,11 @@ class AppTheme {
       scaffoldBg: const Color(0xFFF5F5F5),
       appBarBg: appColors.brandYellow,
       appBarFg: appColors.onBrandYellow,
+      iconSize: iconSize,
     );
   }
 
-  static ThemeData dark() {
+  static ThemeData dark({double iconSize = 24.0}) {
     const appColors = AppColors.dark;
     const scheme = ColorScheme.dark(
       primary: Color(0xFFFFD740),
@@ -67,6 +68,7 @@ class AppTheme {
       scaffoldBg: const Color(0xFF121212),
       appBarBg: const Color(0xFF1E1E1E),
       appBarFg: const Color(0xFFF2F2F2),
+      iconSize: iconSize,
     );
   }
 
@@ -76,6 +78,7 @@ class AppTheme {
     required Color scaffoldBg,
     required Color appBarBg,
     required Color appBarFg,
+    required double iconSize,
   }) {
     final isDark = scheme.brightness == Brightness.dark;
     final textTheme = _buildTextTheme(scheme);
@@ -86,13 +89,15 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffoldBg,
       textTheme: textTheme,
+      iconTheme: IconThemeData(color: scheme.onSurface, size: iconSize),
       extensions: <ThemeExtension<dynamic>>[appColors],
       appBarTheme: AppBarTheme(
         backgroundColor: appBarBg,
         foregroundColor: appBarFg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        iconTheme: IconThemeData(color: appBarFg),
+        iconTheme: IconThemeData(color: appBarFg, size: iconSize),
+        actionsIconTheme: IconThemeData(color: appBarFg, size: iconSize),
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: appBarFg,
           fontWeight: FontWeight.bold,

@@ -94,4 +94,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get themeDark => 'Tối';
+
+  @override
+  String get settingsDisplay => 'Hiển thị';
+
+  @override
+  String get settingsTextSize => 'Cỡ chữ';
+
+  @override
+  String get settingsIconSize => 'Cỡ icon';
+
+  @override
+  String get sizeSmall => 'Nhỏ';
+
+  @override
+  String get sizeMedium => 'Vừa';
+
+  @override
+  String get sizeLarge => 'Lớn';
+
+  @override
+  String get sizeExtraLarge => 'Rất lớn';
 }

@@ -6,6 +6,7 @@ import 'package:money_checker/screens/main_shell.dart';
 import 'package:money_checker/screens/onboarding_screen.dart';
 import 'package:money_checker/screens/pin_lock_screen.dart';
 import 'package:money_checker/services/category_service.dart';
+import 'package:money_checker/services/display_settings_service.dart';
 import 'package:money_checker/services/hive_service.dart';
 import 'package:money_checker/services/locale_service.dart';
 import 'package:money_checker/services/theme_service.dart';
@@ -36,20 +37,35 @@ class MyApp extends StatelessWidget {
       listenable: Listenable.merge([
         ThemeService.listenable,
         LocaleService.listenable,
+        DisplaySettingsService.listenable,
       ]),
-      builder: (context, _) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        onGenerateTitle: (ctx) =>
-            AppLocalizations.of(ctx)?.appTitle ?? 'Sổ thu chi',
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: LocaleService.locale,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        themeMode: ThemeService.themeMode,
-        onGenerateRoute: AppRoutes.onGenerateRoute,
-        home: const PinLockGate(child: OnboardingGate(child: MainShell())),
-      ),
+      builder: (context, _) {
+        final iconSize = DisplaySettingsService.iconSize;
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          onGenerateTitle: (ctx) =>
+              AppLocalizations.of(ctx)?.appTitle ?? 'Sổ thu chi',
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: LocaleService.locale,
+          theme: AppTheme.light(iconSize: iconSize),
+          darkTheme: AppTheme.dark(iconSize: iconSize),
+          themeMode: ThemeService.themeMode,
+          builder: (ctx, child) {
+            final mq = MediaQuery.of(ctx);
+            final systemScale = mq.textScaler.scale(1.0);
+            final effectiveScale = DisplaySettingsService.effectiveTextScale(
+              systemScale,
+            );
+            return MediaQuery(
+              data: mq.copyWith(textScaler: TextScaler.linear(effectiveScale)),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+          home: const PinLockGate(child: OnboardingGate(child: MainShell())),
+        );
+      },
     );
   }
 }

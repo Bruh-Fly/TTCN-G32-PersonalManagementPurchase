@@ -28,5 +28,12 @@
   "languageEnglish": "English",
   "themeSystem": "Theo hệ thống",
   "themeLight": "Sáng",
-  "themeDark": "Tối"
+  "themeDark": "Tối",
+  "settingsDisplay": "Hiển thị",
+  "settingsTextSize": "Cỡ chữ",
+  "settingsIconSize": "Cỡ icon",
+  "sizeSmall": "Nhỏ",
+  "sizeMedium": "Vừa",
+  "sizeLarge": "Lớn",
+  "sizeExtraLarge": "Rất lớn"
 }
