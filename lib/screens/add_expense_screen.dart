@@ -298,7 +298,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           IconButton(
             tooltip: 'Lưu giao dịch',
             onPressed: _saving ? null : _save,
-            icon: const Icon(Icons.check, size: 26),
+            icon: const Icon(Icons.check),
           ),
         ],
         title: Text(widget.expense != null ? 'Sửa' : 'Thêm'),

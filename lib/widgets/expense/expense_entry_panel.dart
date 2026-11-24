@@ -79,7 +79,10 @@ class ExpenseEntryPanel extends StatelessWidget {
                 IconButton(
                   tooltip: 'Bỏ chọn tài khoản',
                   onPressed: onClearAccount,
-                  icon: const Icon(Icons.close, size: 20),
+                  icon: Icon(
+                    Icons.close,
+                    size: (IconTheme.of(context).size ?? 24) - 4,
+                  ),
                 ),
               Flexible(
                 child: FittedBox(

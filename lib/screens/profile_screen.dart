@@ -6,6 +6,7 @@ import 'package:money_checker/services/backup_service.dart';
 import 'package:money_checker/services/biometric_auth_service.dart';
 import 'package:money_checker/services/category_service.dart';
 import 'package:money_checker/services/currency_service.dart';
+import 'package:money_checker/services/display_settings_service.dart';
 import 'package:money_checker/services/hive_service.dart';
 import 'package:money_checker/services/locale_service.dart';
 import 'package:money_checker/services/pin_security_service.dart';
@@ -15,6 +16,7 @@ import 'package:money_checker/theme/app_colors.dart';
 import 'package:money_checker/utils/currency_data.dart';
 import 'package:money_checker/utils/error_logger.dart';
 import 'package:money_checker/widgets/common/confirm_dialog.dart';
+import 'package:money_checker/widgets/settings/display_settings_sheet.dart';
 import 'package:money_checker/widgets/settings/exchange_rates_sheet.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -360,6 +362,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   subtitle: Text(ThemeService.labelOf(currentThemeMode)),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _pickThemeMode,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.text_fields),
+                  title: Text(
+                    AppLocalizations.of(context)?.settingsDisplay ?? 'Hiển thị',
+                  ),
+                  subtitle: Text(
+                    '${AppLocalizations.of(context)?.settingsTextSize ?? 'Cỡ chữ'}: '
+                    '${textScaleLabel(context, DisplaySettingsService.textScaleLevel)} • '
+                    '${AppLocalizations.of(context)?.settingsIconSize ?? 'Cỡ icon'}: '
+                    '${iconSizeLabel(context, DisplaySettingsService.iconSizeLevel)}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    await showDisplaySettingsSheet(context);
+                    if (mounted) setState(() {});
+                  },
                 ),
                 const Divider(height: 1),
                 ListTile(

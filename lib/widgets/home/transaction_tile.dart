@@ -102,7 +102,7 @@ class TransactionTile extends StatelessWidget {
             icon: Icon(
               Icons.edit,
               color: theme.colorScheme.secondary,
-              size: 20,
+              size: (IconTheme.of(context).size ?? 24) - 4,
             ),
           ),
           IconButton(
@@ -111,7 +111,7 @@ class TransactionTile extends StatelessWidget {
             icon: Icon(
               Icons.delete,
               color: theme.colorScheme.error,
-              size: 20,
+              size: (IconTheme.of(context).size ?? 24) - 4,
             ),
           ),
         ],
