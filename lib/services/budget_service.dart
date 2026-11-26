@@ -94,28 +94,29 @@ class BudgetService {
   /// Ngân sách hàng tháng dùng chung cho cả Báo cáo và Quản lý ngân sách:
   /// ưu tiên hạn mức tổng (`__monthly__`) nếu người dùng đã đặt;
   /// nếu chưa đặt hạn mức tổng nhưng có ngân sách theo danh mục, tự cộng tổng các ngân sách danh mục của tháng đó.
-  static BudgetSummary summarizeMonthly(
-    Iterable<Budget> budgets,
-    Iterable<Expense> expenses,
-    int month,
-    int year,
-  ) {
-    final b = monthlyBudget(budgets, month, year);
-    var effectiveLimit = b != null && b.amountLimit > 0 ? b.amountLimit : 0.0;
-    if (effectiveLimit <= 0) {
-      final primary = CurrencyService.primaryCurrency;
-      for (final cat in categoryBudgets(budgets, month, year)) {
-        if (cat.amountLimit > 0) {
-          effectiveLimit = CurrencyService.add(
-            effectiveLimit,
-            cat.amountLimit,
-            primary,
-          );
-        }
-      }
+ static BudgetSummary summarizeMonthly(
+  Iterable<Budget> budgets,
+  Iterable<Expense> expenses,
+  int month,
+  int year,
+) {
+  // Ngân sách tổng do người dùng đặt thủ công
+  final b = monthlyBudget(budgets, month, year);
+  final manualLimit = b != null && b.amountLimit > 0 ? b.amountLimit : 0.0;
+
+  // Tính tổng tất cả ngân sách danh mục
+  final primary = CurrencyService.primaryCurrency;
+  var catSum = 0.0;
+  for (final cat in categoryBudgets(budgets, month, year)) {
+    if (cat.amountLimit > 0) {
+      catSum = CurrencyService.add(catSum, cat.amountLimit, primary);
     }
-    return BudgetSummary(effectiveLimit, totalExpense(expenses, month, year));
   }
+
+  final effectiveLimit = catSum > manualLimit ? catSum : manualLimit;
+
+  return BudgetSummary(effectiveLimit, totalExpense(expenses, month, year));
+}
 
   // Ngân sách của một danh mục
   static BudgetSummary summarizeCategory(
@@ -155,6 +156,34 @@ class BudgetService {
         ),
       );
     }
+    // ── THÊM  ──────────────────────────────────────────────
+  // Nếu vừa lưu ngân sách danh mục và tổng danh mục > monthly → tự nâng monthly trong Hive
+  if (category != monthlyKey) {
+    final primary = CurrencyService.primaryCurrency;
+    var catSum = 0.0;
+    for (final cat in categoryBudgets(box.values, month, year)) {
+      if (cat.amountLimit > 0) {
+        catSum = CurrencyService.add(catSum, cat.amountLimit, primary);
+      }
+    }
+    final currentMonthly = monthlyBudget(box.values, month, year)?.amountLimit ?? 0;
+    if (catSum > currentMonthly) {
+      final existingMonthly = findBudget(box.values, monthlyKey, month, year);
+      if (existingMonthly != null) {
+        existingMonthly.amountLimit = catSum;
+        await existingMonthly.save();
+      } else {
+        await box.add(Budget(
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+          category: monthlyKey,
+          amountLimit: catSum,
+          month: month,
+          year: year,
+        ));
+      }
+    }
+  }
+  // ───────────────────────────────────────────────────────────────
   }
 
   static Future<void> removeBudget(String category, int month, int year) async {

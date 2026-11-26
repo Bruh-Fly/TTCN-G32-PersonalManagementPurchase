@@ -56,6 +56,16 @@ void main() {
       expect(s.status, BudgetStatus.normal);
     });
 
+        test('summarizeMonthly: nhiều danh mục được cộng dồn nếu lớn hơn tổng', () {
+      final budgets = [
+        _b(BudgetService.monthlyKey, 6000),
+        _b('Mua sắm', 9000),
+        _b('Đồ ăn', 10000),
+      ];
+      final s = BudgetService.summarizeMonthly(budgets, expenses, 10, 2026);
+      expect(s.limit, 19000);
+    });
+
     test('summarizeMonthly không có ngân sách tổng', () {
       final s = BudgetService.summarizeMonthly([], expenses, 10, 2026);
       expect(s.hasBudget, false);

@@ -36,7 +36,14 @@ class _BudgetManageScreenState extends State<BudgetManageScreen> {
 
   Future<void> _edit(String key, String title, double current) async {
     final v = await showBudgetKeypad(context, title: title, initial: current);
-    if (v != null && v > 0) await BudgetService.setBudget(key, v, month, year);
+    if (v != null) {
+      if (v > 0) {
+        await BudgetService.setBudget(key, v, month, year);
+      } else {
+        // Nhập 0 = xóa ngân sách đó
+        await BudgetService.removeBudget(key, month, year);
+      }
+    }
   }
 
   @override
@@ -73,11 +80,11 @@ class _BudgetManageScreenState extends State<BudgetManageScreen> {
           final monthly = BudgetService.monthlyBudget(budgets, month, year);
           final cats = BudgetService.categoryBudgets(budgets, month, year);
 
-          if (monthly == null && cats.isEmpty) {
-            return const EmptyState(
-              message: 'Chưa có ngân sách cho tháng này',
-            );
-          }
+          // if (monthly == null && cats.isEmpty) {
+          //   return const EmptyState(
+          //     message: 'Chưa có ngân sách cho tháng này',
+          //   );
+          // }
 
           final edit = Icon(
             Icons.edit_outlined,
@@ -87,22 +94,21 @@ class _BudgetManageScreenState extends State<BudgetManageScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
             children: [
-              if (monthly != null)
-                BudgetInfoCard(
-                  title: 'Ngân sách hàng tháng',
-                  summary: BudgetService.summarizeMonthly(
-                    budgets,
-                    expenses,
-                    month,
-                    year,
-                  ),
-                  trailing: edit,
-                  onTap: () => _edit(
-                    BudgetService.monthlyKey,
-                    'Ngân sách hàng tháng',
-                    monthly.amountLimit,
-                  ),
+              BudgetInfoCard(
+                title: 'Ngân sách hàng tháng',
+                summary: BudgetService.summarizeMonthly(
+                  budgets,
+                  expenses,
+                  month,
+                  year,
                 ),
+                trailing: edit,
+                onTap: () => _edit(
+                  BudgetService.monthlyKey,
+                  'Ngân sách hàng tháng',
+                  monthly?.amountLimit ?? 0, // ← an toàn khi chưa đặt
+                ),
+              ),
               for (final b in cats) ...[
                 const SizedBox(height: 10),
                 BudgetInfoCard(
