@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:money_checker/l10n/l10n_ext.dart';
 import 'package:money_checker/services/biometric_auth_service.dart';
 import 'package:money_checker/services/pin_security_service.dart';
 import 'package:money_checker/services/privacy_service.dart';
@@ -37,10 +38,11 @@ class _PinManagementScreenState extends State<PinManagementScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.enabled ? 'Đổi mã PIN' : 'Bật khóa PIN'),
+        title: Text(widget.enabled ? l10n.pinChange : l10n.pinEnable),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -57,13 +59,13 @@ class _PinManagementScreenState extends State<PinManagementScreen> {
                     children: [
                       const SizedBox(height: 16),
                       Text(
-                        widget.enabled ? 'Nhập PIN mới' : 'Tạo mã PIN 4 số',
+                        widget.enabled ? l10n.pinEnterNew : l10n.pinCreate4Digit,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.headlineSmall,
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Mã PIN được lưu dưới dạng mã băm SHA-256 kèm salt ngẫu nhiên an toàn trên thiết bị.',
+                        l10n.pinStorageNote,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
@@ -169,8 +171,9 @@ class _PinEntryScreenState extends State<PinEntryScreen>
     super.dispose();
   }
 
-  void _syncLockoutState() {
-    final remaining = PinSecurityService.lockoutRemaining();
+  Future<void> _syncLockoutState() async {
+    final remaining = await PinSecurityService.lockoutRemainingAsync();
+    if (!mounted) return;
     if (remaining > Duration.zero) {
       _startLockoutCountdown(remaining);
     }
@@ -180,10 +183,10 @@ class _PinEntryScreenState extends State<PinEntryScreen>
     _lockoutTimer?.cancel();
     setState(() {
       _lockoutRemaining = duration;
-      _error = 'Nhập sai quá nhiều lần. Thử lại sau ${_formatSecs(duration)}.';
+      _error = context.l10n.pinLockoutMessage(_formatSecs(duration));
     });
-    _lockoutTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final remaining = PinSecurityService.lockoutRemaining();
+    _lockoutTimer = Timer.periodic(const Duration(seconds: 1), (timer) async {
+      final remaining = await PinSecurityService.lockoutRemainingAsync();
       if (!mounted) {
         timer.cancel();
         return;
@@ -197,8 +200,7 @@ class _PinEntryScreenState extends State<PinEntryScreen>
       } else {
         setState(() {
           _lockoutRemaining = remaining;
-          _error =
-              'Nhập sai quá nhiều lần. Thử lại sau ${_formatSecs(remaining)}.';
+          _error = context.l10n.pinLockoutMessage(_formatSecs(remaining));
         });
       }
     });
@@ -246,8 +248,7 @@ class _PinEntryScreenState extends State<PinEntryScreen>
         } else {
           setState(() {
             _pin = '';
-            _error =
-                'PIN không chính xác. Còn ${result.remainingAttempts} lần thử.';
+            _error = context.l10n.pinWrongRemaining(result.remainingAttempts);
           });
         }
       }
@@ -282,7 +283,7 @@ class _PinEntryScreenState extends State<PinEntryScreen>
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Nhập mã PIN 4 số',
+                        context.l10n.pinCreate4Digit.replaceAll('Tạo ', 'Nhập ').replaceAll('Create ', 'Enter '),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.titleLarge,
                       ),
@@ -324,7 +325,7 @@ class _PinEntryScreenState extends State<PinEntryScreen>
                             ? null
                             : _authenticateWithBiometrics,
                         icon: const Icon(Icons.fingerprint),
-                        label: const Text('Mở khóa bằng sinh trắc học'),
+                        label: Text(context.l10n.biometricButton),
                       ),
                     ),
                 ],
@@ -406,7 +407,7 @@ class _PinLockGateState extends State<PinLockGate> with WidgetsBindingObserver {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Sổ thu chi',
+                      context.l10n.appTitle,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ],
@@ -417,7 +418,7 @@ class _PinLockGateState extends State<PinLockGate> with WidgetsBindingObserver {
         if (_locked)
           Positioned.fill(
             child: PinEntryScreen(
-              title: 'Mở khóa ứng dụng',
+              title: context.l10n.pinUnlockTitle,
               key: const ValueKey('app-lock'),
               onVerified: () => setState(() {
                 _locked = false;

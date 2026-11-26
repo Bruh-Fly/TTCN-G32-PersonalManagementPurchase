@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../l10n/app_localizations.dart';
+import '../l10n/l10n_ext.dart';
 import '../utils/motion_utils.dart';
 import '../widgets/common/center_fab_nav_bar.dart';
 import '../widgets/common/responsive_center.dart';
@@ -50,6 +50,9 @@ class _MainShellState extends State<MainShell>
   void _onSelectTab(int index) {
     if (index == _selectedIndex) return;
     HapticFeedback.selectionClick();
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..clearMaterialBanners();
     setState(() => _selectedIndex = index);
     if (MotionUtils.isReduced(context)) {
       _tabFadeController.value = 1.0;
@@ -60,7 +63,7 @@ class _MainShellState extends State<MainShell>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.l10n;
 
     return Scaffold(
       body: ResponsiveCenter(
@@ -73,27 +76,27 @@ class _MainShellState extends State<MainShell>
       bottomNavigationBar: CenterFabNavBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _onSelectTab,
-        addTooltip: 'Thêm giao dịch',
+        addTooltip: l10n.addTransaction,
         items: <CenterFabNavItem>[
           CenterFabNavItem(
             icon: Icons.description_outlined,
             selectedIcon: Icons.description,
-            label: l10n?.navHome ?? 'Trang chủ',
+            label: l10n.navHome,
           ),
           CenterFabNavItem(
             icon: Icons.pie_chart_outline,
             selectedIcon: Icons.pie_chart,
-            label: l10n?.navChart ?? 'Biểu đồ',
+            label: l10n.navChart,
           ),
           CenterFabNavItem(
             icon: Icons.assignment_outlined,
             selectedIcon: Icons.assignment,
-            label: l10n?.navReport ?? 'Báo cáo',
+            label: l10n.navReport,
           ),
           CenterFabNavItem(
             icon: Icons.person_outline,
             selectedIcon: Icons.person,
-            label: l10n?.navProfile ?? 'Tôi',
+            label: l10n.navProfile,
           ),
         ],
       ),

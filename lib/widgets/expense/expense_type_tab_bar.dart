@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../l10n/l10n_ext.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/motion_utils.dart';
 
@@ -27,6 +28,7 @@ class ExpenseTypeTabBar extends StatelessWidget {
         ? theme.colorScheme.outline
         : colors.onBrandYellow;
 
+    final l10n = context.l10n;
     return Container(
       color: barBg,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -37,11 +39,11 @@ class ExpenseTypeTabBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _buildTab(context, 'Chi tiêu', activeIndex == 0, 0),
-            _buildTab(context, 'Thu nhập', activeIndex == 1, 1),
-            _buildTab(context, 'Chuyển khoản', activeIndex == 2, 2),
+            _buildTab(context, l10n.expense, activeIndex == 0, 0),
+            _buildTab(context, l10n.income, activeIndex == 1, 1),
+            _buildTab(context, l10n.transfer, activeIndex == 2, 2),
             IconButton(
-              tooltip: 'Cài đặt danh mục',
+              tooltip: l10n.manageCategories,
               onPressed: onOpenCategorySettings,
               icon: Icon(
                 Icons.settings_outlined,

@@ -1,5 +1,6 @@
 package com.example.money_checker
 
+import android.os.SystemClock
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -25,6 +26,9 @@ class MainActivity : FlutterFragmentActivity() {
                             }
                             result.success(null)
                         }
+                    }
+                    "getElapsedRealtime" -> {
+                        result.success(SystemClock.elapsedRealtime())
                     }
                     else -> result.notImplemented()
                 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../controllers/chart_controller.dart';
+import '../l10n/l10n_ext.dart';
 import '../services/chart_analytics_service.dart';
 import '../services/currency_service.dart';
 import '../services/hive_service.dart';
@@ -60,8 +61,9 @@ class _ChartScreenState extends State<ChartScreen> {
             ],
           ),
         );
+    final l10n = context.l10n;
     return PopupMenuButton<String>(
-      tooltip: 'Chọn kỳ thống kê',
+      tooltip: l10n.chartSelectPeriod,
       icon: Icon(
         Icons.calendar_month_outlined,
         color: isDark ? scheme.onSurface : colors.onBrandYellow,
@@ -69,10 +71,10 @@ class _ChartScreenState extends State<ChartScreen> {
       ),
       onSelected: _onPickMode,
       itemBuilder: (_) => [
-        item('week', 'Tuần', _controller.mode == ChartMode.week),
-        item('month', 'Tháng', _controller.mode == ChartMode.month),
-        item('year', 'Năm', _controller.mode == ChartMode.year),
-        item('range', 'Thời gian', _controller.mode == ChartMode.range),
+        item('week', l10n.chartWeek, _controller.mode == ChartMode.week),
+        item('month', l10n.chartMonth, _controller.mode == ChartMode.month),
+        item('year', l10n.chartYear, _controller.mode == ChartMode.year),
+        item('range', l10n.selectDateRange, _controller.mode == ChartMode.range),
       ],
     );
   }
@@ -179,10 +181,11 @@ class _ChartScreenState extends State<ChartScreen> {
           final sorted = ChartAnalyticsService.groupByCategory(filtered);
           final total = sorted.fold(0.0, (s, e) => s + e.value);
 
+          final l10n = context.l10n;
           return Column(
             children: [
               T4Header(
-                labels: const ['Chi tiêu', 'Thu nhập'],
+                labels: [l10n.expense, l10n.income],
                 index: _controller.isIncome ? 1 : 0,
                 onChanged: (i) => _controller.setIncome(i == 1),
                 trailing: _modeMenu(context),
@@ -192,8 +195,7 @@ class _ChartScreenState extends State<ChartScreen> {
                 child: filtered.isEmpty
                     ? EmptyState(
                         icon: Icons.pie_chart_outline,
-                        message:
-                            'Không có dữ liệu ${_controller.isIncome ? 'thu nhập' : 'chi tiêu'}\ntrong kỳ này',
+                        message: l10n.chartNoData,
                       )
                     : ChartContent(
                         sorted: sorted,

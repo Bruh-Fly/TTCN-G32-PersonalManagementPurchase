@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../app_routes.dart';
 import '../data/accounts/account_icon_catalog.dart';
+import '../l10n/l10n_ext.dart';
 import '../models/account.dart';
 import '../services/account_summary_service.dart';
 import '../services/currency_service.dart';
@@ -21,6 +22,7 @@ class AccountScreen extends StatelessWidget {
       HiveService.getAccountBox().listenable(),
     ]),
     builder: (context, _) {
+      final l10n = context.l10n;
       final accounts = HiveService.getAccountBox().values.toList();
       final summary = AccountSummaryService.summarize(accounts);
       return Column(
@@ -28,7 +30,7 @@ class AccountScreen extends StatelessWidget {
           _AccountSummary(summary: summary),
           Expanded(
             child: accounts.isEmpty
-                ? const EmptyState(message: 'Chưa có tài khoản nào')
+                ? EmptyState(message: l10n.noAccountsYet)
                 : ListView(
                     padding: const EdgeInsets.only(bottom: 12),
                     children: [
@@ -47,7 +49,7 @@ class AccountScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: _ActionButton(
-                    label: 'Thêm tài khoản',
+                    label: l10n.addAccount,
                     icon: Icons.add,
                     onTap: () =>
                         Navigator.pushNamed(context, AppRoutes.addAccount),
@@ -56,7 +58,7 @@ class AccountScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _ActionButton(
-                    label: 'Quản lý tài khoản',
+                    label: l10n.manageAccounts,
                     onTap: () =>
                         Navigator.pushNamed(context, AppRoutes.manageAccounts),
                   ),
@@ -76,6 +78,7 @@ class _AccountSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final colors = context.appColors;
@@ -87,7 +90,7 @@ class _AccountSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Tài sản ròng (${summary.currencyCode})',
+            l10n.netWorth(summary.currencyCode),
             style: theme.textTheme.titleMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -105,7 +108,7 @@ class _AccountSummary extends StatelessWidget {
           if (summary.hasForeignCurrency) ...[
             const SizedBox(height: 6),
             Text(
-              'Quy đổi tham khảo sang ${summary.currencyCode} theo tỷ giá trong Cài đặt.',
+              l10n.foreignCurrencyNote(summary.currencyCode),
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -114,7 +117,7 @@ class _AccountSummary extends StatelessWidget {
             children: [
               Expanded(
                 child: _SummaryCard(
-                  label: 'Tài sản',
+                  label: l10n.assets,
                   amount: summary.assets,
                   currencyCode: summary.currencyCode,
                   valueColor: colors.income,
@@ -123,7 +126,7 @@ class _AccountSummary extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: _SummaryCard(
-                  label: 'Nợ phải trả',
+                  label: l10n.liabilities,
                   amount: summary.debts,
                   currencyCode: summary.currencyCode,
                   valueColor: colors.expense,
@@ -292,8 +295,8 @@ class _AccountGroup extends StatelessWidget {
                   ),
                   onTap: () => Navigator.pushNamed(
                     context,
-                    AppRoutes.addAccount,
-                    arguments: AddAccountArgs(account: a),
+                    AppRoutes.accountTransactions,
+                    arguments: AccountTransactionsArgs(accountId: a.id),
                   ),
                 ),
             ],

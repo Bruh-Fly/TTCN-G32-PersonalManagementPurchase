@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n_ext.dart';
 import '../theme/app_colors.dart';
 
 Future<DateTime?> showMonthPickerDialog(
@@ -28,6 +29,8 @@ class _MonthPickerDialogState extends State<_MonthPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isEn = context.isEnglish;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final colors = context.appColors;
@@ -39,7 +42,10 @@ class _MonthPickerDialogState extends State<_MonthPickerDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Tháng $m năm $y', style: theme.textTheme.titleLarge),
+            Text(
+              l10n.monthFullLabel(m, y),
+              style: theme.textTheme.titleLarge,
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -66,12 +72,12 @@ class _MonthPickerDialogState extends State<_MonthPickerDialog> {
                 ),
                 const Spacer(),
                 IconButton(
-                  tooltip: 'Năm trước',
+                  tooltip: l10n.previousMonth,
                   icon: const Icon(Icons.chevron_left),
                   onPressed: () => setState(() => y--),
                 ),
                 IconButton(
-                  tooltip: 'Năm sau',
+                  tooltip: l10n.nextMonth,
                   icon: const Icon(Icons.chevron_right),
                   onPressed: () => setState(() => y++),
                 ),
@@ -102,7 +108,7 @@ class _MonthPickerDialogState extends State<_MonthPickerDialog> {
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            'Thg $i',
+                            isEn ? 'M$i' : 'Thg $i',
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: i == m
                                   ? colors.onBrandYellow
@@ -123,13 +129,13 @@ class _MonthPickerDialogState extends State<_MonthPickerDialog> {
                 Expanded(
                   child: TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Hủy'),
+                    child: Text(l10n.cancel),
                   ),
                 ),
                 Expanded(
                   child: TextButton(
                     onPressed: () => Navigator.pop(context, DateTime(y, m)),
-                    child: Text('Xác nhận', style: theme.textTheme.labelLarge),
+                    child: Text(l10n.confirm, style: theme.textTheme.labelLarge),
                   ),
                 ),
               ],

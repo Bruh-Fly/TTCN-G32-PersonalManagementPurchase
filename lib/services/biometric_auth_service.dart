@@ -105,10 +105,13 @@ class BiometricAuthService {
   static Future<BiometricAuthStatus> authenticate({
     String localizedReason =
         'Xác thực sinh trắc học để mở khóa Sổ thu chi',
-    DateTime? now,
+    int? elapsedRealtimeMs,
   }) async {
     // Tuyệt đối không cho sinh trắc học lách thời gian khóa tạm của PIN.
-    if (PinSecurityService.lockoutRemaining(now: now) > Duration.zero) {
+    final activeLock = await PinSecurityService.lockoutRemainingAsync(
+      elapsedRealtimeMs: elapsedRealtimeMs,
+    );
+    if (activeLock > Duration.zero) {
       return BiometricAuthStatus.lockedOut;
     }
 

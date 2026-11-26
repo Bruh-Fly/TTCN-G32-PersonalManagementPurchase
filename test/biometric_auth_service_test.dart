@@ -156,16 +156,23 @@ void main() {
     'không được lách giới hạn số lần thử / khóa tạm của PIN khi PIN đang bị khóa',
     () async {
       await PinSecurityService.setPin('1234');
-      final clock = DateTime(2026, 11, 22, 9, 0, 0);
+      const elapsedMs = 100000;
       for (var i = 0; i < PinSecurityService.maxAttemptsBeforeLock; i++) {
-        await PinSecurityService.verify('0000', now: clock);
+        await PinSecurityService.verify('0000', elapsedRealtimeMs: elapsedMs);
       }
-      expect(PinSecurityService.lockoutRemaining(now: clock), greaterThan(Duration.zero));
+      expect(
+        await PinSecurityService.lockoutRemainingAsync(
+          elapsedRealtimeMs: elapsedMs,
+        ),
+        greaterThan(Duration.zero),
+      );
 
       final fake = _FakeBiometricClient(onAuthenticate: () async => true);
       BiometricAuthService.client = fake;
 
-      final status = await BiometricAuthService.authenticate(now: clock);
+      final status = await BiometricAuthService.authenticate(
+        elapsedRealtimeMs: elapsedMs,
+      );
       expect(status, BiometricAuthStatus.lockedOut);
       // Đảm bảo không hề gọi hộp thoại sinh trắc học khi PIN đang bị khóa tạm
       expect(fake.authenticateCalls, 0);

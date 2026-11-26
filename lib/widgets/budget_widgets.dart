@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n_ext.dart';
 import '../services/budget_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/motion_utils.dart';
@@ -178,11 +179,11 @@ class BudgetInfoCard extends StatelessWidget {
                   Expanded(
                     child: Column(
                       children: [
-                        _row(context, 'Ngân sách:', summary.limit),
+                        _row(context, '${context.l10n.budget}:', summary.limit),
                         const SizedBox(height: 10),
                         _row(
                           context,
-                          'Chi tiêu:',
+                          '${context.l10n.expense}:',
                           summary.spent,
                           valueColor: colors.expense,
                         ),
@@ -191,7 +192,7 @@ class BudgetInfoCard extends StatelessWidget {
                         const SizedBox(height: 12),
                         _row(
                           context,
-                          'Còn lại:',
+                          '${context.l10n.remaining}:',
                           summary.remaining,
                           valueColor: negative
                               ? colors.expense

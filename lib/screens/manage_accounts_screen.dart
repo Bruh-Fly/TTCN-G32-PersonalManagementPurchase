@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../app_routes.dart';
 import '../data/accounts/account_icon_catalog.dart';
+import '../l10n/l10n_ext.dart';
 import '../models/account.dart';
 import '../services/account_transaction_service.dart';
 import '../services/currency_service.dart';
@@ -20,19 +21,16 @@ class ManageAccountsScreen extends StatefulWidget {
 
 class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
   Future<void> _delete(BuildContext context, Account a) async {
+    final l10n = context.l10n;
     final ok = await showConfirmDialog(
       context,
-      title: 'Xóa tài khoản?',
-      content: 'Xóa "${a.name}" khỏi danh sách tài khoản?',
+      title: l10n.deleteAccountTitle,
+      content: l10n.deleteAccountContent(a.name),
     );
     if (!ok || !context.mounted) return;
     if (AccountTransactionService.accountIsUsed(a.id)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Không thể xóa tài khoản đang được dùng trong giao dịch.',
-          ),
-        ),
+        SnackBar(content: Text(l10n.deleteAccountInUse)),
       );
       return;
     }
@@ -52,22 +50,21 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final colors = context.appColors;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Quản lý tài khoản'),
+        title: Text(l10n.manageAccounts),
         actions: [
           IconButton(
-            tooltip: 'Hướng dẫn',
+            tooltip: l10n.guide,
             onPressed: () => showDialog<void>(
               context: context,
-              builder: (_) => const AlertDialog(
-                title: Text('Quản lý tài khoản'),
-                content: Text(
-                  'Dùng biểu tượng ghim để chọn tài khoản mặc định. Bạn có thể sửa, xóa hoặc kéo thả từng tài khoản.',
-                ),
+              builder: (_) => AlertDialog(
+                title: Text(l10n.manageAccounts),
+                content: Text(l10n.manageAccountsGuide),
               ),
             ),
             icon: const Icon(Icons.help_outline),
@@ -82,7 +79,7 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
             children: [
               Expanded(
                 child: items.isEmpty
-                    ? const EmptyState(message: 'Chưa có tài khoản nào')
+                    ? EmptyState(message: l10n.noAccountsYet)
                     : ReorderableListView.builder(
                         padding: const EdgeInsets.only(top: 8),
                         itemCount: items.length,
@@ -116,7 +113,7 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 IconButton(
-                                  tooltip: 'Xóa tài khoản',
+                                  tooltip: l10n.deleteAccount,
                                   onPressed: () => _delete(context, account),
                                   icon: Icon(
                                     Icons.delete_outline,
@@ -124,7 +121,7 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: 'Sửa tài khoản',
+                                  tooltip: l10n.editAccount,
                                   onPressed: () => Navigator.pushNamed(
                                     context,
                                     AppRoutes.addAccount,
@@ -136,7 +133,7 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: 'Ghim mặc định',
+                                  tooltip: l10n.pinDefault,
                                   onPressed: () async {
                                     for (final item in items) {
                                       item.pinned = identical(item, account);
@@ -172,7 +169,7 @@ class _ManageAccountsScreenState extends State<ManageAccountsScreen> {
                       onPressed: () =>
                           Navigator.pushNamed(context, AppRoutes.addAccount),
                       icon: const Icon(Icons.add),
-                      label: const Text('Thêm'),
+                      label: Text(l10n.add),
                     ),
                   ),
                 ),

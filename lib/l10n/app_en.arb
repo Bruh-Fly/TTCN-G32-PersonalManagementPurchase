@@ -18,9 +18,47 @@
   "save": "Save",
   "delete": "Delete",
   "undo": "Undo",
+  "close": "Close",
+  "add": "Add",
+  "edit": "Edit",
+  "apply": "Apply",
+  "clearFilter": "Clear",
+  "all": "All",
+  "today": "Today",
   "emptyMonthMessage": "No transactions yet this month",
   "addFirstTransaction": "Add first transaction",
+  "addTransaction": "Add transaction",
+  "saveTransaction": "Save transaction",
+  "editTransaction": "Edit transaction",
+  "deleteTransaction": "Delete transaction",
+  "confirmDeleteTitle": "Confirm delete",
+  "confirmDeleteTransaction": "Do you want to delete this transaction?",
+  "deletedTransactionMessage": "Deleted \"{category}\"",
+  "@deletedTransactionMessage": {
+    "placeholders": {
+      "category": { "type": "String" }
+    }
+  },
+  "deleteTransactionFailed": "Could not delete transaction. Please try again.",
+  "transactionAdded": "Transaction added",
+  "transactionUpdated": "Transaction updated",
+  "expenseOverdrawn": "Expense exceeded the account balance",
+  "saveTransactionFailed": "Could not save transaction. Please try again.",
+  "errorMaxDigits": "Maximum number of digits reached.",
+  "errorSelectTransferAccounts": "Please select both source and destination accounts.",
+  "errorSelectCategory": "Please select a category.",
+  "errorInvalidAmount": "Please enter an amount greater than 0.",
+  "receivedAmountLabel": "Received",
   "profileTitle": "Profile",
+  "profileSubtitle": "Personal finance manager",
+  "searchTransactions": "Search transactions",
+  "manageCategories": "Manage categories",
+  "categoryCount": "{count} categories",
+  "@categoryCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "settingsAppearance": "Appearance",
   "settingsLanguage": "Language",
   "languageSystem": "System default",
@@ -35,5 +73,194 @@
   "sizeSmall": "Small",
   "sizeMedium": "Medium",
   "sizeLarge": "Large",
-  "sizeExtraLarge": "Extra large"
+  "sizeExtraLarge": "Extra large",
+  "primaryCurrency": "Primary currency",
+  "primaryCurrencyChanged": "Primary currency changed to {code} ({symbol}).",
+  "@primaryCurrencyChanged": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "symbol": { "type": "String" }
+    }
+  },
+  "exchangeRates": "Exchange rates",
+  "exchangeRatesSubtitle": "Manually adjust currency exchange rates",
+  "backupJson": "Backup data (JSON)",
+  "backupNever": "Never backed up",
+  "backupLastAt": "Last backup: {time}",
+  "@backupLastAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "backupCreated": "JSON backup file created.",
+  "backupExportFailed": "Could not export backup. Please try again.",
+  "restoreJson": "Restore data (JSON)",
+  "restoreSubtitle": "Supports safe merge or full replace",
+  "restoreModeTitle": "Choose restore mode",
+  "restoreModeContent": "Valid backup file (v{version}):\n• {expenses} transactions\n• {accounts} accounts\n• {categories} categories\n• {budgets} budgets\n\nWould you like to merge or replace all current data?",
+  "@restoreModeContent": {
+    "placeholders": {
+      "version": { "type": "int" },
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" },
+      "categories": { "type": "int" },
+      "budgets": { "type": "int" }
+    }
+  },
+  "restoreMerge": "Merge (skip duplicates)",
+  "restoreReplaceAll": "Replace all",
+  "restoreReplaceConfirmTitle": "Confirm data replacement",
+  "restoreReplaceConfirmContent": "All current transactions, accounts, categories, and budgets will be replaced with this backup. The app will automatically create a safety backup of your current data first.",
+  "restoreReplaceAction": "Replace",
+  "restoreReplaceSuccess": "Restored {expenses} transactions and {accounts} accounts.",
+  "@restoreReplaceSuccess": {
+    "placeholders": {
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" }
+    }
+  },
+  "restoreMergeSuccess": "Merged {expenses} transactions and {accounts} accounts (skipped {skipped} duplicates).",
+  "@restoreMergeSuccess": {
+    "placeholders": {
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+  "restoreFailed": "Could not restore data. Your existing data remains unchanged.",
+  "pinChange": "Change PIN",
+  "pinEnable": "Enable PIN lock",
+  "pinEnabledSubtitle": "Require PIN when reopening the app",
+  "pinDisabledSubtitle": "Lock the app with a PIN",
+  "pinDisable": "Disable PIN lock",
+  "pinEnterCurrent": "Enter current PIN",
+  "pinConfirm": "Confirm PIN",
+  "pinEnterNew": "Enter new PIN",
+  "pinCreate4Digit": "Create 4-digit PIN",
+  "pinStorageNote": "Your PIN is stored as a SHA-256 hash with a cryptographically secure random salt on this device.",
+  "pinUnlockTitle": "Unlock Money Checker",
+  "pinLockoutMessage": "Too many failed attempts. Try again in {time}.",
+  "@pinLockoutMessage": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "pinWrongRemaining": "Incorrect PIN. {count} attempts remaining.",
+  "@pinWrongRemaining": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "biometricTitle": "Fingerprint / Face unlock",
+  "biometricSubtitle": "Unlock quickly with biometrics, with PIN always available as fallback",
+  "biometricEnableReason": "Authenticate to enable biometric unlock",
+  "biometricUnlockReason": "Authenticate with biometrics to unlock Money Checker",
+  "biometricEnabledMessage": "Biometric unlock enabled.",
+  "biometricButton": "Use biometrics",
+  "privacyModeTitle": "Privacy mode",
+  "privacyModeSubtitle": "Hide screen in app switcher & block screenshots (Android)",
+  "aboutPrivacyTitle": "About & Privacy",
+  "aboutPrivacySubtitle": "Version 1.0.0 • Offline data policy",
+  "accountDetailTitle": "Details",
+  "accountNotFound": "Account not found or has been deleted",
+  "editAccount": "Edit account",
+  "addAccount": "Add account",
+  "manageAccounts": "Manage accounts",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete account?",
+  "deleteAccountContent": "Remove \"{name}\" from your accounts?",
+  "@deleteAccountContent": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteAccountInUse": "Cannot delete an account that is used in transactions.",
+  "noAccountsYet": "No accounts yet",
+  "noTransactionsYet": "No transactions yet",
+  "netWorth": "Net worth ({currency})",
+  "@netWorth": {
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "foreignCurrencyNote": "Estimated conversion to {currency} using rates in Settings.",
+  "@foreignCurrencyNote": {
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "assets": "Assets",
+  "liabilities": "Liabilities",
+  "guide": "Guide",
+  "manageAccountsGuide": "Use the pin icon to set your default account. You can edit, delete, or reorder accounts.",
+  "pinDefault": "Pin as default",
+  "monthShortLabel": "M{month} {year}",
+  "@monthShortLabel": {
+    "placeholders": {
+      "month": { "type": "int" },
+      "year": { "type": "int" }
+    }
+  },
+  "dayMonthLabel": "{day} M{month}",
+  "@dayMonthLabel": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "month": { "type": "int" }
+    }
+  },
+  "weekdayMonday": "Monday",
+  "weekdayTuesday": "Tuesday",
+  "weekdayWednesday": "Wednesday",
+  "weekdayThursday": "Thursday",
+  "weekdayFriday": "Friday",
+  "weekdaySaturday": "Saturday",
+  "weekdaySunday": "Sunday",
+  "initialBalanceLabel": "Initial balance",
+  "monthFullLabel": "Month {month} / {year}",
+  "@monthFullLabel": {
+    "placeholders": {
+      "month": { "type": "int" },
+      "year": { "type": "int" }
+    }
+  },
+  "monthPickerTitle": "Select month & year",
+  "exportExcel": "Export Excel",
+  "exportExcelFailed": "Could not export Excel file. Please try again.",
+  "searchHint": "Title, note, category",
+  "filter": "Filter",
+  "filterTransactionsTitle": "Filter transactions",
+  "selectDateRange": "Select date range",
+  "transactionType": "Transaction type",
+  "category": "Category",
+  "allCategories": "All categories",
+  "account": "Account",
+  "allAccounts": "All accounts",
+  "minAmount": "Min amount",
+  "maxAmount": "Max amount",
+  "noMatchingTransactions": "No matching transactions found",
+  "reportTabAnalytics": "Analytics",
+  "reportTabAccounts": "Accounts",
+  "monthlyStats": "Monthly summary",
+  "monthlyBudget": "Monthly budget",
+  "remaining": "Remaining",
+  "budget": "Budget",
+  "budgetManageTitle": "Budget management",
+  "budgetSettingsTitle": "Budget settings",
+  "chartNoData": "No data for this period",
+  "chartTopCategories": "Top categories",
+  "chartSelectPeriod": "Select period",
+  "chartWeek": "Week",
+  "chartMonth": "Month",
+  "chartYear": "Year",
+  "excelSheetName": "Transactions",
+  "excelColDate": "Date",
+  "excelColType": "Type",
+  "excelColTitle": "Title",
+  "excelColNote": "Note",
+  "excelColCategory": "Category",
+  "excelColSourceAccount": "Source Account",
+  "excelColTargetAccount": "Target Account",
+  "excelColAmount": "Amount",
+  "excelColReceivedAmount": "Received Amount",
+  "excelShareText": "Money Checker Transactions"
 }

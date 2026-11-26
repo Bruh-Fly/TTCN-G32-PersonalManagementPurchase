@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../app_routes.dart';
+import '../l10n/l10n_ext.dart';
 import '../services/budget_service.dart';
 import '../services/currency_service.dart';
 import '../services/hive_service.dart';
@@ -49,12 +50,13 @@ class _ReportScreenState extends State<ReportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: Column(
         children: [
           T4Header(
-            labels: const ['Phân tích', 'Tài khoản'],
+            labels: [l10n.reportTabAnalytics, l10n.reportTabAccounts],
             index: currentTab,
             onChanged: (i) => setState(() => currentTab = i),
           ),
@@ -93,7 +95,7 @@ class _ReportScreenState extends State<ReportScreen> {
                       _statsCard(context, expense, income),
                       const SizedBox(height: 16),
                       BudgetInfoCard(
-                        title: 'Ngân sách hàng tháng',
+                        title: l10n.monthlyBudget,
                         summary: summary,
                         trailing: Icon(
                           Icons.chevron_right,
@@ -113,13 +115,15 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Widget _statsCard(BuildContext context, double expense, double income) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final colors = context.appColors;
     final nowYear = DateTime.now().year;
-    final title =
-        'Thống kê hàng tháng - Thg $selectedMonth'
-        '${selectedYear == nowYear ? '' : ' $selectedYear'}';
+    final monthText = selectedYear == nowYear
+        ? (context.isEnglish ? 'M$selectedMonth' : 'Thg $selectedMonth')
+        : l10n.monthShortLabel(selectedMonth, selectedYear);
+    final title = '${l10n.monthlyStats} - $monthText';
     final balance = CurrencyService.subtract(income, expense);
 
     Widget stat(String label, double value, Color valueColor) => Expanded(
@@ -164,10 +168,10 @@ class _ReportScreenState extends State<ReportScreen> {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  stat('Chi tiêu', expense, colors.expense),
-                  stat('Thu nhập', income, colors.income),
+                  stat(l10n.expense, expense, colors.expense),
+                  stat(l10n.income, income, colors.income),
                   stat(
-                    'Số dư',
+                    l10n.balance,
                     balance,
                     balance < 0 ? colors.expense : scheme.onSurface,
                   ),

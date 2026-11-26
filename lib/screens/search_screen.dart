@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:money_checker/app_routes.dart';
+import 'package:money_checker/l10n/l10n_ext.dart';
 import 'package:money_checker/models/expense.dart';
 import 'package:money_checker/services/currency_service.dart';
 import 'package:money_checker/services/excel_service.dart';
@@ -55,20 +56,22 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Future<void> _exportExcel() async {
+    final l10n = context.l10n;
     setState(() => _exporting = true);
     try {
       final results = TransactionSearchService.filter(
         HiveService.getBox().values,
         _activeCriteria,
       );
-      await ExcelService.exportAndShare(results);
+      await ExcelService.exportAndShare(
+        results,
+        labels: ExcelExportLabels.fromL10n(l10n),
+      );
     } catch (e, stackTrace) {
       ErrorLogger.log('SearchScreen.exportExcel', e, stackTrace);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Không thể xuất tệp Excel. Vui lòng thử lại.'),
-        ),
+        SnackBar(content: Text(l10n.exportExcelFailed)),
       );
     } finally {
       if (mounted) setState(() => _exporting = false);
@@ -77,15 +80,16 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final colors = context.appColors;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tìm kiếm'),
+        title: Text(l10n.search),
         actions: [
           IconButton(
-            tooltip: 'Xuất Excel',
+            tooltip: l10n.exportExcel,
             onPressed: _exporting ? null : _exportExcel,
             icon: _exporting
                 ? const SizedBox(
@@ -112,15 +116,15 @@ class _SearchScreenState extends State<SearchScreen> {
                       child: TextField(
                         controller: _query,
                         onChanged: (_) => setState(() {}),
-                        decoration: const InputDecoration(
-                          hintText: 'Tên giao dịch, ghi chú, danh mục',
-                          prefixIcon: Icon(Icons.search),
+                        decoration: InputDecoration(
+                          hintText: l10n.searchHint,
+                          prefixIcon: const Icon(Icons.search),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
-                      tooltip: 'Bộ lọc',
+                      tooltip: l10n.filter,
                       style: IconButton.styleFrom(
                         backgroundColor: _criteria.hasActiveFilters
                             ? colors.brandYellow
@@ -137,9 +141,9 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               Expanded(
                 child: results.isEmpty
-                    ? const EmptyState(
+                    ? EmptyState(
                         icon: Icons.search_off,
-                        message: 'Không tìm thấy giao dịch phù hợp',
+                        message: l10n.noMatchingTransactions,
                       )
                     : ListView.separated(
                         padding: const EdgeInsets.all(16),
@@ -193,7 +197,7 @@ class _SearchResultTile extends StatelessWidget {
         style: theme.textTheme.titleSmall,
       ),
       subtitle: Text(
-        '${isTransfer ? 'Chuyển khoản · Nhận ${CurrencyService.format(expense.transferToAmount, currencyCode: expense.transferToCurrencyCode)}' : expense.category}'
+        '${isTransfer ? '${context.l10n.transfer} · ${context.l10n.receivedAmountLabel} ${CurrencyService.format(expense.transferToAmount, currencyCode: expense.transferToCurrencyCode)}' : expense.category}'
         ' · ${_searchDateFmt.format(expense.date)}'
         '${expense.note.isEmpty ? '' : '\n${expense.note}'}',
         style: theme.textTheme.bodySmall,

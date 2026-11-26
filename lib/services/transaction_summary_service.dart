@@ -44,6 +44,20 @@ class TransactionSummaryService {
   static bool isInMonth(Expense expense, int month, int year) =>
       expense.date.month == month && expense.date.year == year;
 
+  /// Nhận diện giao dịch "Số tiền ban đầu" (không tính vào Thu nhập/Chi tiêu của tháng/ngày).
+  static bool isInitialBalance(Expense item) {
+    if (item.transactionType == 'initial_balance' ||
+        item.categoryId == 'initial_balance') {
+      return true;
+    }
+    final cat = item.category.trim().toLowerCase();
+    final title = item.title.trim().toLowerCase();
+    return cat == 'số tiền ban đầu' ||
+        cat == 'initial balance' ||
+        title == 'số tiền ban đầu' ||
+        title == 'initial balance';
+  }
+
   static List<Expense> forMonth(
     Iterable<Expense> all,
     int month,
@@ -64,7 +78,7 @@ class TransactionSummaryService {
     for (final item in all) {
       if (!isInMonth(item, month, year)) continue;
       items.add(item);
-      if (item.isTransfer) continue;
+      if (item.isTransfer || isInitialBalance(item)) continue;
       final itemCode = CurrencyService.effectiveCode(item.accountCurrencyCode);
       if (itemCode != primary) hasForeign = true;
       final converted = CurrencyService.convert(
@@ -117,10 +131,56 @@ class TransactionSummaryService {
     return total;
   }
 
+  static MonthlySummary summarizeAccountMonth(
+    Iterable<Expense> all, {
+    required String accountId,
+    required String currencyCode,
+    required int month,
+    required int year,
+  }) {
+    final code = CurrencyService.effectiveCode(currencyCode);
+    final items = <Expense>[];
+    var income = 0.0;
+    var expense = 0.0;
+
+    for (final item in all) {
+      if (!isInMonth(item, month, year)) continue;
+      final belongsToAccount =
+          item.accountId == accountId ||
+          (item.isTransfer && item.transferToAccountId == accountId);
+      if (!belongsToAccount) continue;
+      items.add(item);
+      if (item.isTransfer || isInitialBalance(item)) continue;
+      final itemCode = CurrencyService.effectiveCode(
+        item.accountCurrencyCode.isNotEmpty ? item.accountCurrencyCode : code,
+      );
+      final converted = itemCode == code
+          ? item.amount
+          : CurrencyService.convert(item.amount, from: itemCode, to: code);
+      if (item.isIncome) {
+        income = CurrencyService.add(income, converted, code);
+      } else {
+        expense = CurrencyService.add(expense, converted, code);
+      }
+    }
+    return MonthlySummary(
+      items: items,
+      totalIncome: income,
+      totalExpense: expense,
+      currencyCode: code,
+      hasForeignCurrency: false,
+    );
+  }
+
   /// Nhóm danh sách giao dịch theo ngày (mới nhất lên đầu) và tính tổng thu/chi mỗi ngày.
   /// Giao dịch chuyển khoản vẫn hiện trong danh sách ngày nhưng không cộng vào tổng thu/chi.
-  static List<DailyTransactionGroup> groupByDay(Iterable<Expense> items) {
-    final primary = CurrencyService.primaryCurrency;
+  static List<DailyTransactionGroup> groupByDay(
+    Iterable<Expense> items, {
+    String? currencyCode,
+  }) {
+    final targetCode = currencyCode != null && currencyCode.isNotEmpty
+        ? CurrencyService.effectiveCode(currencyCode)
+        : CurrencyService.primaryCurrency;
     final grouped = <DateTime, List<Expense>>{};
     for (final item in items) {
       final dayKey = DateTime(item.date.year, item.date.month, item.date.day);
@@ -134,15 +194,23 @@ class TransactionSummaryService {
       var income = 0.0;
       var expense = 0.0;
       for (final item in dayItems) {
-        if (item.isTransfer) continue;
-        final converted = CurrencyService.toPrimary(
-          item.amount,
-          from: item.accountCurrencyCode,
+        if (item.isTransfer || isInitialBalance(item)) continue;
+        final itemCode = CurrencyService.effectiveCode(
+          item.accountCurrencyCode.isNotEmpty
+              ? item.accountCurrencyCode
+              : targetCode,
         );
+        final converted = itemCode == targetCode
+            ? item.amount
+            : CurrencyService.convert(
+                item.amount,
+                from: itemCode,
+                to: targetCode,
+              );
         if (item.isIncome) {
-          income = CurrencyService.add(income, converted, primary);
+          income = CurrencyService.add(income, converted, targetCode);
         } else {
-          expense = CurrencyService.add(expense, converted, primary);
+          expense = CurrencyService.add(expense, converted, targetCode);
         }
       }
       return DailyTransactionGroup(
@@ -150,7 +218,7 @@ class TransactionSummaryService {
         items: dayItems,
         totalIncome: income,
         totalExpense: expense,
-        currencyCode: primary,
+        currencyCode: targetCode,
       );
     }).toList();
   }

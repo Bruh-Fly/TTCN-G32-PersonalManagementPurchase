@@ -18,9 +18,47 @@
   "save": "Lưu",
   "delete": "Xóa",
   "undo": "Hoàn tác",
+  "close": "Đóng",
+  "add": "Thêm",
+  "edit": "Sửa",
+  "apply": "Áp dụng",
+  "clearFilter": "Xóa lọc",
+  "all": "Tất cả",
+  "today": "Hôm nay",
   "emptyMonthMessage": "Chưa có chi tiêu nào trong tháng này",
   "addFirstTransaction": "Thêm giao dịch đầu tiên",
+  "addTransaction": "Thêm giao dịch",
+  "saveTransaction": "Lưu giao dịch",
+  "editTransaction": "Sửa giao dịch",
+  "deleteTransaction": "Xóa giao dịch",
+  "confirmDeleteTitle": "Xác nhận xóa",
+  "confirmDeleteTransaction": "Bạn có muốn xóa giao dịch này?",
+  "deletedTransactionMessage": "Đã xóa giao dịch \"{category}\"",
+  "@deletedTransactionMessage": {
+    "placeholders": {
+      "category": { "type": "String" }
+    }
+  },
+  "deleteTransactionFailed": "Không thể xóa giao dịch. Vui lòng thử lại.",
+  "transactionAdded": "Đã thêm giao dịch",
+  "transactionUpdated": "Đã cập nhật giao dịch",
+  "expenseOverdrawn": "Chi tiêu đã vượt quá số dư tài khoản",
+  "saveTransactionFailed": "Không thể lưu giao dịch. Vui lòng thử lại.",
+  "errorMaxDigits": "Đã đạt giới hạn tối đa chữ số cho số tiền.",
+  "errorSelectTransferAccounts": "Hãy chọn tài khoản nguồn và tài khoản đích.",
+  "errorSelectCategory": "Vui lòng chọn danh mục.",
+  "errorInvalidAmount": "Vui lòng nhập số tiền lớn hơn 0.",
+  "receivedAmountLabel": "Nhận",
   "profileTitle": "Tôi",
+  "profileSubtitle": "Quản lý chi tiêu cá nhân",
+  "searchTransactions": "Tìm kiếm giao dịch",
+  "manageCategories": "Quản lý danh mục",
+  "categoryCount": "{count} danh mục",
+  "@categoryCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "settingsAppearance": "Giao diện",
   "settingsLanguage": "Ngôn ngữ",
   "languageSystem": "Theo hệ thống",
@@ -35,5 +73,194 @@
   "sizeSmall": "Nhỏ",
   "sizeMedium": "Vừa",
   "sizeLarge": "Lớn",
-  "sizeExtraLarge": "Rất lớn"
+  "sizeExtraLarge": "Rất lớn",
+  "primaryCurrency": "Tiền tệ chính",
+  "primaryCurrencyChanged": "Đã đổi tiền tệ chính sang {code} ({symbol}).",
+  "@primaryCurrencyChanged": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "symbol": { "type": "String" }
+    }
+  },
+  "exchangeRates": "Tỷ giá tham khảo",
+  "exchangeRatesSubtitle": "Chỉnh tay tỷ giá quy đổi ngoại tệ",
+  "backupJson": "Sao lưu dữ liệu (JSON)",
+  "backupNever": "Chưa từng sao lưu",
+  "backupLastAt": "Gần nhất: {time}",
+  "@backupLastAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "backupCreated": "Đã tạo tệp sao lưu JSON.",
+  "backupExportFailed": "Không thể xuất bản sao lưu. Vui lòng thử lại.",
+  "restoreJson": "Khôi phục dữ liệu (JSON)",
+  "restoreSubtitle": "Hỗ trợ gộp hoặc thay thế an toàn",
+  "restoreModeTitle": "Chọn cách khôi phục",
+  "restoreModeContent": "Tệp sao lưu hợp lệ (v{version}):\n• {expenses} giao dịch\n• {accounts} tài khoản\n• {categories} danh mục\n• {budgets} ngân sách\n\nBạn muốn gộp thêm hay thay thế toàn bộ dữ liệu hiện tại?",
+  "@restoreModeContent": {
+    "placeholders": {
+      "version": { "type": "int" },
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" },
+      "categories": { "type": "int" },
+      "budgets": { "type": "int" }
+    }
+  },
+  "restoreMerge": "Gộp (bỏ trùng)",
+  "restoreReplaceAll": "Thay thế toàn bộ",
+  "restoreReplaceConfirmTitle": "Xác nhận thay thế dữ liệu",
+  "restoreReplaceConfirmContent": "Toàn bộ giao dịch, tài khoản, danh mục và ngân sách hiện tại sẽ bị thay thế bằng bản sao lưu này. Ứng dụng sẽ tự động tạo bản sao lưu dự phòng dữ liệu hiện tại trước khi ghi.",
+  "restoreReplaceAction": "Thay thế",
+  "restoreReplaceSuccess": "Đã khôi phục {expenses} giao dịch và {accounts} tài khoản.",
+  "@restoreReplaceSuccess": {
+    "placeholders": {
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" }
+    }
+  },
+  "restoreMergeSuccess": "Đã gộp thêm {expenses} giao dịch, {accounts} tài khoản (bỏ qua {skipped} mục trùng).",
+  "@restoreMergeSuccess": {
+    "placeholders": {
+      "expenses": { "type": "int" },
+      "accounts": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+  "restoreFailed": "Không thể khôi phục dữ liệu. Dữ liệu cũ vẫn được giữ nguyên.",
+  "pinChange": "Đổi mã PIN",
+  "pinEnable": "Bật khóa PIN",
+  "pinEnabledSubtitle": "Yêu cầu PIN khi mở lại ứng dụng",
+  "pinDisabledSubtitle": "Khóa ứng dụng bằng mã PIN",
+  "pinDisable": "Tắt khóa PIN",
+  "pinEnterCurrent": "Nhập PIN hiện tại",
+  "pinConfirm": "Xác nhận PIN",
+  "pinEnterNew": "Nhập PIN mới",
+  "pinCreate4Digit": "Tạo mã PIN 4 số",
+  "pinStorageNote": "Mã PIN được lưu dưới dạng mã băm SHA-256 kèm salt ngẫu nhiên an toàn trên thiết bị.",
+  "pinUnlockTitle": "Mở khóa Sổ thu chi",
+  "pinLockoutMessage": "Nhập sai quá nhiều lần. Thử lại sau {time}.",
+  "@pinLockoutMessage": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "pinWrongRemaining": "PIN không chính xác. Còn {count} lần thử.",
+  "@pinWrongRemaining": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "biometricTitle": "Mở khóa bằng vân tay / khuôn mặt",
+  "biometricSubtitle": "Mở khóa nhanh bằng sinh trắc học, luôn hỗ trợ dự phòng bằng mã PIN",
+  "biometricEnableReason": "Xác thực để bật mở khóa bằng sinh trắc học",
+  "biometricUnlockReason": "Xác thực sinh trắc học để mở khóa Sổ thu chi",
+  "biometricEnabledMessage": "Đã bật mở khóa bằng sinh trắc học.",
+  "biometricButton": "Dùng sinh trắc học",
+  "privacyModeTitle": "Chế độ riêng tư",
+  "privacyModeSubtitle": "Che màn hình khi đa nhiệm & chặn chụp màn hình (Android)",
+  "aboutPrivacyTitle": "Giới thiệu & Quyền riêng tư",
+  "aboutPrivacySubtitle": "Phiên bản 1.0.0 • Chính sách dữ liệu ngoại tuyến",
+  "accountDetailTitle": "Chi tiết",
+  "accountNotFound": "Tài khoản không tồn tại hoặc đã bị xóa",
+  "editAccount": "Sửa tài khoản",
+  "addAccount": "Thêm tài khoản",
+  "manageAccounts": "Quản lý tài khoản",
+  "deleteAccount": "Xóa tài khoản",
+  "deleteAccountTitle": "Xóa tài khoản?",
+  "deleteAccountContent": "Xóa \"{name}\" khỏi danh sách tài khoản?",
+  "@deleteAccountContent": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteAccountInUse": "Không thể xóa tài khoản đang được dùng trong giao dịch.",
+  "noAccountsYet": "Chưa có tài khoản nào",
+  "noTransactionsYet": "Chưa có giao dịch",
+  "netWorth": "Tài sản ròng ({currency})",
+  "@netWorth": {
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "foreignCurrencyNote": "Quy đổi tham khảo sang {currency} theo tỷ giá trong Cài đặt.",
+  "@foreignCurrencyNote": {
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "assets": "Tài sản",
+  "liabilities": "Nợ phải trả",
+  "guide": "Hướng dẫn",
+  "manageAccountsGuide": "Dùng biểu tượng ghim để chọn tài khoản mặc định. Bạn có thể sửa, xóa hoặc kéo thả từng tài khoản.",
+  "pinDefault": "Ghim mặc định",
+  "monthShortLabel": "thg {month} {year}",
+  "@monthShortLabel": {
+    "placeholders": {
+      "month": { "type": "int" },
+      "year": { "type": "int" }
+    }
+  },
+  "dayMonthLabel": "{day} thg {month}",
+  "@dayMonthLabel": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "month": { "type": "int" }
+    }
+  },
+  "weekdayMonday": "Thứ hai",
+  "weekdayTuesday": "Thứ ba",
+  "weekdayWednesday": "Thứ tư",
+  "weekdayThursday": "Thứ năm",
+  "weekdayFriday": "Thứ sáu",
+  "weekdaySaturday": "Thứ bảy",
+  "weekdaySunday": "Chủ nhật",
+  "initialBalanceLabel": "Số tiền ban đầu",
+  "monthFullLabel": "Tháng {month} / {year}",
+  "@monthFullLabel": {
+    "placeholders": {
+      "month": { "type": "int" },
+      "year": { "type": "int" }
+    }
+  },
+  "monthPickerTitle": "Chọn tháng & năm",
+  "exportExcel": "Xuất Excel",
+  "exportExcelFailed": "Không thể xuất tệp Excel. Vui lòng thử lại.",
+  "searchHint": "Tên giao dịch, ghi chú, danh mục",
+  "filter": "Bộ lọc",
+  "filterTransactionsTitle": "Bộ lọc giao dịch",
+  "selectDateRange": "Chọn khoảng ngày",
+  "transactionType": "Loại giao dịch",
+  "category": "Danh mục",
+  "allCategories": "Tất cả danh mục",
+  "account": "Tài khoản",
+  "allAccounts": "Tất cả tài khoản",
+  "minAmount": "Từ số tiền",
+  "maxAmount": "Đến số tiền",
+  "noMatchingTransactions": "Không tìm thấy giao dịch phù hợp",
+  "reportTabAnalytics": "Phân tích",
+  "reportTabAccounts": "Tài khoản",
+  "monthlyStats": "Thống kê hàng tháng",
+  "monthlyBudget": "Ngân sách hàng tháng",
+  "remaining": "Còn lại",
+  "budget": "Ngân sách",
+  "budgetManageTitle": "Quản lý ngân sách",
+  "budgetSettingsTitle": "Cài đặt ngân sách",
+  "chartNoData": "Chưa có dữ liệu trong khoảng thời gian này",
+  "chartTopCategories": "Danh mục hàng đầu",
+  "chartSelectPeriod": "Chọn khoảng thời gian",
+  "chartWeek": "Tuần",
+  "chartMonth": "Tháng",
+  "chartYear": "Năm",
+  "excelSheetName": "Giao dịch",
+  "excelColDate": "Ngày",
+  "excelColType": "Loại",
+  "excelColTitle": "Tên giao dịch",
+  "excelColNote": "Ghi chú",
+  "excelColCategory": "Danh mục",
+  "excelColSourceAccount": "Tài khoản nguồn",
+  "excelColTargetAccount": "Tài khoản đích",
+  "excelColAmount": "Số tiền",
+  "excelColReceivedAmount": "Số tiền nhận",
+  "excelShareText": "Giao dịch Money Checker"
 }

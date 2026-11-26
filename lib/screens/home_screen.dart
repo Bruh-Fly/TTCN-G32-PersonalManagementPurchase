@@ -1,10 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../app_routes.dart';
 import '../controllers/home_controller.dart';
-import '../l10n/app_localizations.dart';
+import '../l10n/l10n_ext.dart';
 import '../models/expense.dart';
 import '../services/account_transaction_service.dart';
 import '../services/category_service.dart';
@@ -28,11 +30,20 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeController _controller = HomeController();
+  Timer? _undoBannerTimer;
 
   @override
   void dispose() {
+    _undoBannerTimer?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _clearNotifications(BuildContext context) {
+    _undoBannerTimer?.cancel();
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..clearMaterialBanners();
   }
 
   Future<void> _pickMonthYear(BuildContext context) async {
@@ -50,44 +61,61 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     Expense item,
   ) async {
+    final l10n = context.l10n;
     final backup = AccountTransactionService.snapshot(item);
     final messenger = ScaffoldMessenger.of(context);
     try {
       await AccountTransactionService.delete(item);
       if (!context.mounted) return;
-      messenger.hideCurrentSnackBar();
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text('Đã xóa giao dịch "${backup.category}"'),
-          action: SnackBarAction(
-            label: 'Hoàn tác',
-            onPressed: () async {
-              try {
-                await AccountTransactionService.restore(backup);
-              } catch (error, stackTrace) {
-                ErrorLogger.log('HomeScreen.undoDelete', error, stackTrace);
-              }
-            },
+      _undoBannerTimer?.cancel();
+      messenger
+        ..clearSnackBars()
+        ..clearMaterialBanners()
+        ..showMaterialBanner(
+          MaterialBanner(
+            content: Text(l10n.deletedTransactionMessage(backup.category)),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  _undoBannerTimer?.cancel();
+                  messenger.hideCurrentMaterialBanner();
+                  try {
+                    await AccountTransactionService.restore(backup);
+                  } catch (error, stackTrace) {
+                    ErrorLogger.log('HomeScreen.undoDelete', error, stackTrace);
+                  }
+                },
+                child: Text(l10n.undo),
+              ),
+              TextButton(
+                onPressed: () {
+                  _undoBannerTimer?.cancel();
+                  messenger.hideCurrentMaterialBanner();
+                },
+                child: Text(l10n.close),
+              ),
+            ],
           ),
-        ),
-      );
+        );
+      _undoBannerTimer = Timer(const Duration(seconds: 5), () {
+        if (mounted) messenger.hideCurrentMaterialBanner();
+      });
     } catch (error, stackTrace) {
       ErrorLogger.log('HomeScreen.deleteExpense', error, stackTrace);
       if (context.mounted) {
         messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Không thể xóa giao dịch. Vui lòng thử lại.'),
-          ),
+          SnackBar(content: Text(l10n.deleteTransactionFailed)),
         );
       }
     }
   }
 
   Future<void> _deleteExpense(BuildContext context, Expense item) async {
+    final l10n = context.l10n;
     final confirmed = await showConfirmDialog(
       context,
-      title: 'Xác nhận xóa',
-      content: 'Bạn có muốn xóa giao dịch này?',
+      title: l10n.confirmDeleteTitle,
+      content: l10n.confirmDeleteTransaction,
     );
     if (!confirmed || !context.mounted) return;
     await _performDeleteWithUndo(context, item);
@@ -95,18 +123,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n?.appTitle ?? 'Sổ thu chi'),
+        title: Text(l10n.appTitle),
         actions: [
           IconButton(
-            tooltip: l10n?.search ?? 'Tìm kiếm',
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.search),
+            tooltip: l10n.search,
+            onPressed: () {
+              _clearNotifications(context);
+              Navigator.pushNamed(context, AppRoutes.search);
+            },
             icon: const Icon(Icons.search),
           ),
           IconButton(
-            tooltip: l10n?.selectMonth ?? 'Chọn tháng',
+            tooltip: l10n.selectMonth,
             onPressed: () => _pickMonthYear(context),
             icon: const Icon(Icons.calendar_month),
           ),
@@ -141,14 +172,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: groups.isEmpty
                     ? EmptyState(
                         icon: Icons.receipt_long_outlined,
-                        message:
-                            l10n?.emptyMonthMessage ??
-                            'Chưa có chi tiêu nào trong tháng này',
-                        actionLabel:
-                            l10n?.addFirstTransaction ??
-                            'Thêm giao dịch đầu tiên',
-                        onAction: () =>
-                            Navigator.pushNamed(context, AppRoutes.addExpense),
+                        message: l10n.emptyMonthMessage,
+                        actionLabel: l10n.addFirstTransaction,
+                        onAction: () {
+                          _clearNotifications(context);
+                          Navigator.pushNamed(context, AppRoutes.addExpense);
+                        },
                       )
                     : CustomScrollView(
                         slivers: [
@@ -181,7 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
-                                          'Xóa',
+                                          l10n.delete,
                                           style: Theme.of(context)
                                               .textTheme
                                               .labelLarge
@@ -196,11 +225,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                   },
                                   child: TransactionTile(
                                     item: item,
-                                    onEdit: () => Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.addExpense,
-                                      arguments: AddExpenseArgs(expense: item),
-                                    ),
+                                    onEdit: () {
+                                      _clearNotifications(context);
+                                      Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.addExpense,
+                                        arguments: AddExpenseArgs(
+                                          expense: item,
+                                        ),
+                                      );
+                                    },
                                     onDelete: () =>
                                         _deleteExpense(context, item),
                                   ),

@@ -4,6 +4,7 @@ import 'models/account.dart';
 import 'models/category_model.dart';
 import 'models/expense.dart';
 import 'screens/about_privacy_screen.dart';
+import 'screens/account_transactions_screen.dart';
 import 'screens/add_account_screen.dart';
 import 'screens/add_category_screen.dart';
 import 'screens/add_expense_screen.dart';
@@ -18,7 +19,18 @@ import 'screens/search_screen.dart';
 
 class AddExpenseArgs {
   final Expense? expense;
-  const AddExpenseArgs({this.expense});
+  final String? initialAccountId;
+  final bool showSuccessSnackBar;
+  const AddExpenseArgs({
+    this.expense,
+    this.initialAccountId,
+    this.showSuccessSnackBar = true,
+  });
+}
+
+class AccountTransactionsArgs {
+  final String accountId;
+  const AccountTransactionsArgs({required this.accountId});
 }
 
 class AddAccountArgs {
@@ -74,6 +86,7 @@ class AppRoutes {
   static const String addExpense = '/expense/add';
   static const String search = '/search';
   static const String addAccount = '/account/add';
+  static const String accountTransactions = '/account/transactions';
   static const String manageAccounts = '/account/manage';
   static const String currencyPicker = '/currency/picker';
   static const String budgetManage = '/budget/manage';
@@ -95,7 +108,17 @@ class AppRoutes {
         final args = settings.arguments as AddExpenseArgs?;
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => AddExpenseScreen(expense: args?.expense),
+          builder: (_) => AddExpenseScreen(
+            expense: args?.expense,
+            initialAccountId: args?.initialAccountId,
+            showSuccessSnackBar: args?.showSuccessSnackBar ?? true,
+          ),
+        );
+      case accountTransactions:
+        final args = settings.arguments as AccountTransactionsArgs;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => AccountTransactionsScreen(accountId: args.accountId),
         );
       case search:
         return MaterialPageRoute<void>(

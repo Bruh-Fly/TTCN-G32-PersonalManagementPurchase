@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../l10n/l10n_ext.dart';
 import '../../models/expense.dart';
 import '../../services/currency_service.dart';
 import '../../services/transaction_search_service.dart';
@@ -47,6 +48,7 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
     isScrollControlled: true,
     builder: (sheetContext) => StatefulBuilder(
       builder: (context, setSheetState) {
+        final l10n = context.l10n;
         final theme = Theme.of(context);
         return SafeArea(
           child: Padding(
@@ -72,14 +74,14 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Text('Bộ lọc giao dịch', style: theme.textTheme.titleLarge),
+                  Text(l10n.filterTransactionsTitle, style: theme.textTheme.titleLarge),
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.date_range),
                   title: Text(
                     range == null
-                        ? 'Chọn khoảng ngày'
+                        ? l10n.selectDateRange
                         : '${DateFormat('dd/MM/yy').format(range!.start)} - ${DateFormat('dd/MM/yy').format(range!.end)}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
@@ -97,23 +99,23 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                 ),
                 DropdownButtonFormField<bool?>(
                   initialValue: income,
-                  decoration: const InputDecoration(
-                    labelText: 'Loại giao dịch',
+                  decoration: InputDecoration(
+                    labelText: l10n.transactionType,
                   ),
-                  items: const [
-                    DropdownMenuItem(value: null, child: Text('Tất cả')),
-                    DropdownMenuItem(value: false, child: Text('Chi tiêu')),
-                    DropdownMenuItem(value: true, child: Text('Thu nhập')),
+                  items: [
+                    DropdownMenuItem(value: null, child: Text(l10n.all)),
+                    DropdownMenuItem(value: false, child: Text(l10n.expense)),
+                    DropdownMenuItem(value: true, child: Text(l10n.income)),
                   ],
                   onChanged: (v) => setSheetState(() => income = v),
                 ),
                 DropdownButtonFormField<String?>(
                   initialValue: category,
-                  decoration: const InputDecoration(labelText: 'Danh mục'),
+                  decoration: InputDecoration(labelText: l10n.category),
                   items: [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: null,
-                      child: Text('Tất cả danh mục'),
+                      child: Text(l10n.allCategories),
                     ),
                     ...categories.map(
                       (v) => DropdownMenuItem(value: v, child: Text(v)),
@@ -123,11 +125,11 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                 ),
                 DropdownButtonFormField<String?>(
                   initialValue: account,
-                  decoration: const InputDecoration(labelText: 'Tài khoản'),
+                  decoration: InputDecoration(labelText: l10n.account),
                   items: [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: null,
-                      child: Text('Tất cả tài khoản'),
+                      child: Text(l10n.allAccounts),
                     ),
                     ...accounts.map(
                       (v) => DropdownMenuItem(value: v, child: Text(v)),
@@ -145,7 +147,7 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                           decimal: true,
                         ),
                         decoration: InputDecoration(
-                          labelText: 'Từ số tiền',
+                          labelText: l10n.minAmount,
                           suffixText: currencyInfo(
                             CurrencyService.primaryCurrency,
                           ).symbol,
@@ -160,7 +162,7 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                           decimal: true,
                         ),
                         decoration: InputDecoration(
-                          labelText: 'Đến số tiền',
+                          labelText: l10n.maxAmount,
                           suffixText: currencyInfo(
                             CurrencyService.primaryCurrency,
                           ).symbol,
@@ -183,7 +185,7 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                           maxController.clear();
                         });
                       },
-                      child: const Text('Xóa lọc'),
+                      child: Text(l10n.clearFilter),
                     ),
                     const Spacer(),
                     FilledButton(
@@ -201,7 +203,7 @@ Future<SearchFilterCriteria?> showSearchFilterSheet(
                           ),
                         );
                       },
-                      child: const Text('Áp dụng'),
+                      child: Text(l10n.apply),
                     ),
                   ],
                 ),

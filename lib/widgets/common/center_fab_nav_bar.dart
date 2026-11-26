@@ -220,6 +220,9 @@ class _CenterAddButton extends StatelessWidget {
               tooltip: tooltip,
               onPressed: () {
                 HapticFeedback.lightImpact();
+                ScaffoldMessenger.of(context)
+                  ..clearSnackBars()
+                  ..clearMaterialBanners();
                 Navigator.pushNamed(context, AppRoutes.addExpense);
               },
               child: const Icon(Icons.add),

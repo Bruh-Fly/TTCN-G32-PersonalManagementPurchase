@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../l10n/l10n_ext.dart';
 import '../../models/expense.dart';
 import '../../services/category_service.dart';
 import '../../services/currency_service.dart';
@@ -72,7 +73,7 @@ class TransactionTile extends StatelessWidget {
       ),
       subtitle: Text(
         '${_tileDateFmt.format(item.date)}'
-        '${isTransfer ? ' · Nhận ${CurrencyService.format(item.transferToAmount, currencyCode: item.transferToCurrencyCode)}' : ''}',
+        '${isTransfer ? ' · ${context.l10n.receivedAmountLabel} ${CurrencyService.format(item.transferToAmount, currencyCode: item.transferToCurrencyCode)}' : ''}',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodySmall,
@@ -97,7 +98,7 @@ class TransactionTile extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Sửa giao dịch',
+            tooltip: context.l10n.editTransaction,
             onPressed: onEdit,
             icon: Icon(
               Icons.edit,
@@ -106,7 +107,7 @@ class TransactionTile extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Xóa giao dịch',
+            tooltip: context.l10n.deleteTransaction,
             onPressed: onDelete,
             icon: Icon(
               Icons.delete,

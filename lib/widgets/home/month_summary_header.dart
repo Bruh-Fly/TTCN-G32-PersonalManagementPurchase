@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n_ext.dart';
 import '../../services/transaction_summary_service.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/motion_utils.dart';
@@ -28,6 +29,7 @@ class MonthSummaryHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = context.appColors;
     final isDark = theme.brightness == Brightness.dark;
@@ -53,7 +55,7 @@ class MonthSummaryHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    tooltip: 'Tháng trước',
+                    tooltip: l10n.previousMonth,
                     onPressed: onPreviousMonth,
                     icon: Icon(Icons.chevron_left, color: headerFg),
                   ),
@@ -71,7 +73,10 @@ class MonthSummaryHeader extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Tháng $selectedMonth / $selectedYear',
+                                  l10n.monthFullLabel(
+                                    selectedMonth,
+                                    selectedYear,
+                                  ),
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     color: headerFg,
                                     fontWeight: FontWeight.bold,
@@ -91,7 +96,7 @@ class MonthSummaryHeader extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Tháng sau',
+                    tooltip: l10n.nextMonth,
                     onPressed: onNextMonth,
                     icon: Icon(Icons.chevron_right, color: headerFg),
                   ),
@@ -104,7 +109,7 @@ class MonthSummaryHeader extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _SummaryColumn(
-                        title: 'Chi tiêu',
+                        title: l10n.expense,
                         amount: summary.totalExpense,
                         currencyCode: summary.currencyCode,
                         labelColor: headerSub,
@@ -114,7 +119,7 @@ class MonthSummaryHeader extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _SummaryColumn(
-                        title: 'Thu nhập',
+                        title: l10n.income,
                         amount: summary.totalIncome,
                         currencyCode: summary.currencyCode,
                         labelColor: headerSub,
@@ -124,7 +129,7 @@ class MonthSummaryHeader extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _SummaryColumn(
-                        title: 'Số dư',
+                        title: l10n.balance,
                         amount: summary.balance,
                         currencyCode: summary.currencyCode,
                         labelColor: headerSub,
@@ -143,7 +148,7 @@ class MonthSummaryHeader extends StatelessWidget {
             color: colors.noticeBannerBg,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Text(
-              'Tổng đang quy đổi tham khảo sang ${summary.currencyCode} theo tỷ giá trong Cài đặt.',
+              l10n.foreignCurrencyNote(summary.currencyCode),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.noticeBannerFg,
               ),

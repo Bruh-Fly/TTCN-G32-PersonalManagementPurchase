@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../app_routes.dart';
+import '../l10n/l10n_ext.dart';
 import '../models/account.dart';
 import '../models/category_model.dart';
 import '../models/expense.dart';
@@ -22,8 +23,15 @@ import '../widgets/expense/transfer_accounts_view.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   final Expense? expense;
+  final String? initialAccountId;
+  final bool showSuccessSnackBar;
 
-  const AddExpenseScreen({super.key, this.expense});
+  const AddExpenseScreen({
+    super.key,
+    this.expense,
+    this.initialAccountId,
+    this.showSuccessSnackBar = true,
+  });
 
   @override
   State<AddExpenseScreen> createState() => _AddExpenseScreenState();
@@ -85,6 +93,10 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           _pageController.jumpToPage(1);
         }
       });
+    } else if (widget.initialAccountId != null &&
+        widget.initialAccountId!.isNotEmpty) {
+      selectedAccountId = widget.initialAccountId;
+      sourceAccountId = widget.initialAccountId;
     }
   }
 
@@ -165,7 +177,8 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 
   void _onKeypadPressed(String text) {
-    if (text == 'Hôm nay' || text.contains('/')) {
+    final l10n = context.l10n;
+    if (text == l10n.today || text == 'Hôm nay' || text.contains('/')) {
       _pickDate();
       return;
     }
@@ -174,7 +187,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final isDigitKey = text != 'C' && text != '⌫' && text != '.';
     setState(() {
       if (isDigitKey && next == amountStr && amountStr != '0') {
-        _validationError = 'Đã đạt giới hạn tối đa chữ số cho số tiền.';
+        _validationError = l10n.errorMaxDigits;
       } else {
         _validationError = null;
       }
@@ -184,19 +197,20 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
   Future<void> _save() async {
     if (_saving) return;
+    final l10n = context.l10n;
     final amount = double.tryParse(amountStr) ?? 0;
     if (isTransfer && (sourceAccountId == null || targetAccountId == null)) {
       setState(() {
-        _validationError = 'Hãy chọn tài khoản nguồn và tài khoản đích.';
+        _validationError = l10n.errorSelectTransferAccounts;
       });
       return;
     }
     if (!isTransfer && selectedCategory.isEmpty) {
-      setState(() => _validationError = 'Vui lòng chọn danh mục.');
+      setState(() => _validationError = l10n.errorSelectCategory);
       return;
     }
     if (amount <= 0) {
-      setState(() => _validationError = 'Vui lòng nhập số tiền lớn hơn 0.');
+      setState(() => _validationError = l10n.errorInvalidAmount);
       return;
     }
 
@@ -232,23 +246,25 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           existing: existing,
         );
         if (overdrawn && mounted) {
-          messenger
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(
-                content: Text('Chi tiêu đã vượt quá số dư tài khoản'),
-                duration: Duration(seconds: 2),
-              ),
-            );
-        } else if (mounted) {
+          if (widget.showSuccessSnackBar) {
+            messenger
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(l10n.expenseOverdrawn),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+          }
+        } else if (mounted && widget.showSuccessSnackBar) {
           messenger
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
                 content: Text(
                   existing == null
-                      ? 'Đã thêm giao dịch'
-                      : 'Đã cập nhật giao dịch',
+                      ? l10n.transactionAdded
+                      : l10n.transactionUpdated,
                 ),
                 duration: const Duration(seconds: 2),
               ),
@@ -271,7 +287,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       if (mounted) {
         setState(() {
           _saving = false;
-          _validationError = 'Không thể lưu giao dịch. Vui lòng thử lại.';
+          _validationError = l10n.saveTransactionFailed;
         });
       }
     }
@@ -279,6 +295,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final parsedAmount = double.tryParse(amountStr) ?? 0;
     final allowDecimal = currencyInfo(_activeCurrencyCode()).decimalDigits > 0;
     final now = DateTime.now();
@@ -292,16 +309,16 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         leadingWidth: 72,
         leading: TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Hủy'),
+          child: Text(l10n.cancel),
         ),
         actions: [
           IconButton(
-            tooltip: 'Lưu giao dịch',
+            tooltip: l10n.saveTransaction,
             onPressed: _saving ? null : _save,
             icon: const Icon(Icons.check),
           ),
         ],
-        title: Text(widget.expense != null ? 'Sửa' : 'Thêm'),
+        title: Text(widget.expense != null ? l10n.edit : l10n.add),
         centerTitle: true,
       ),
       body: Column(
